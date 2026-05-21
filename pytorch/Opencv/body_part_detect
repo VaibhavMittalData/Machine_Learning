@@ -1,0 +1,34 @@
+import cv2
+from ultralytics import YOLO
+
+model = YOLO("yolov8n-pose.pt")
+cap = cv2.VideoCapture(0)
+
+while True:
+    ret, frame = cap.read()
+    if not ret:
+        break
+
+    results = model(frame)
+
+    for r in results:
+        if r.keypoints is None:
+            continue
+
+        for person in r.keypoints.xy:
+            lx, ly = person[1]
+            cv2.circle(frame, (int(lx), int(ly)), 6, (0, 255, 0), -1)
+
+            # Right Eye
+            rx, ry = person[2]
+            cv2.circle(frame, (int(rx), int(ry)), 6, (0, 255, 0), -1)
+
+                
+
+    cv2.imshow("Body Parts Detection", frame)
+
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+cap.release()
+cv2.destroyAllWindows()

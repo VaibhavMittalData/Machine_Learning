@@ -1,0 +1,103 @@
+| Case               | Optimizer    |
+| ------------------ | ------------ |
+| Beginner / general | **Adam**     |
+| Simple regression  | SGD / Adam   |
+| Deep NN            | Adam / AdamW |
+| NLP / Transformers | AdamW        |
+| RNN                | RMSprop      |
+| Sparse features    | Adagrad      |
+
+!!-----Activation Function --- ||
+short meaning (one-liners)
+
+Sigmoid → binary output
+
+Tanh → centered sigmoid
+
+ReLU → most common, fast
+
+LeakyReLU → fixes dying ReLU
+
+ELU → smoother ReLU
+
+GELU → used in Transformers
+
+Softmax → multi-class output
+
+
+!!------ Function----------!!
+Dense / Tabular data
+
+nn.Linear → fully connected layer for tabular / numeric data
+
+🔹 Convolution (Images / spatial data)
+
+nn.Conv1d → time series, signals
+
+nn.Conv2d → images
+
+nn.Conv3d → video / 3D data
+
+nn.ConvTranspose* → upsampling / decoder (GANs, autoencoders)
+
+🔹 Text / categorical
+
+nn.Embedding → word vectors, categorical encoding
+
+🔹 Sequence / time-dependent data
+
+nn.RNN → simple sequences
+
+nn.LSTM → long-term dependencies
+
+nn.GRU → faster LSTM alternative
+
+🔹 Attention / Transformers
+
+nn.MultiheadAttention → attention mechanism (BERT, GPT)
+
+🔹 Normalization
+
+nn.BatchNorm1d → dense / 1D data
+
+nn.BatchNorm2d → CNNs
+
+nn.BatchNorm3d → 3D CNNs
+
+nn.LayerNorm → transformers / RNNs
+
+nn.InstanceNorm* → style transfer
+
+🔹 Regularization
+
+nn.Dropout → prevent overfitting
+
+nn.Dropout2d / 3d → CNN regularization
+
+🔹 Activation functions
+
+nn.ReLU → default hidden layers
+
+nn.LeakyReLU → avoids dying ReLU
+                                                                        
+nn.ELU → smooth ReLU
+
+nn.GELU → transformers
+
+nn.Sigmoid → binary output
+
+nn.Tanh → RNNs
+
+nn.Softmax → multi-class output
+
+nn.LogSoftmax → with NLLLoss
+
+🔹 Loss functions (bonus)
+
+nn.MSELoss → regression
+
+nn.CrossEntropyLoss → multi-class classification
+
+nn.BCELoss / nn.BCEWithLogitsLoss → binary classification
+
+nn.NLLLoss → log-probability loss

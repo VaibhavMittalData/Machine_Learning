@@ -1,0 +1,9 @@
+loss functions (bonus)
+
+nn.MSELoss → regression
+
+nn.CrossEntropyLoss → multi-class classification
+
+nn.BCELoss / nn.BCEWithLogitsLoss → binary classification
+
+nn.NLLLoss → log-probability loss
